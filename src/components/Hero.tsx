@@ -6,6 +6,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "./Reveal";
+import { withBase } from "@/lib/basePath";
 
 export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
@@ -45,7 +46,7 @@ export default function Hero() {
         <div className="hero-bg" style={{ overflow: "hidden" }}>
           <div ref={bgRef} style={{ position: "absolute", inset: 0 }}>
             <Image
-              src="/images/hero-bg.jpg"
+              src={withBase("/images/hero-bg.jpg")}
               alt=""
               fill
               sizes="62vw"

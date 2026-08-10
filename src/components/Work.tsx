@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Reveal from "./Reveal";
+import { withBase } from "@/lib/basePath";
 
 const cases = [
   {
@@ -119,7 +120,7 @@ export default function Work() {
             <Reveal as="article" key={c.n} className={`cs pos-${c.pos}`} variant="fade">
               <div className="cs-photo-wrap">
                 <div className="cs-parallax">
-                  <Image src={c.photo} alt={c.category} fill sizes="100vw" className="cs-photo" />
+                  <Image src={withBase(c.photo)} alt={c.category} fill sizes="100vw" className="cs-photo" />
                 </div>
                 <div className="cs-ov" />
               </div>
@@ -158,7 +159,7 @@ export default function Work() {
               onMouseMove={handleTiltMove}
               onMouseLeave={handleTiltLeave}
             >
-              <Image src={p.photo} alt={p.name} fill sizes="25vw" className="port-photo" />
+              <Image src={withBase(p.photo)} alt={p.name} fill sizes="25vw" className="port-photo" />
               <div className="port-overlay" />
               <div className="port-label">
                 <p className="port-name">{p.name}</p>
